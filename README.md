@@ -9,16 +9,16 @@
 
 ## Levantar el proyecto
 
-Desde el repo del backend (orquesta frontend, BFF, microservicios y PostgreSQL; ahí está también cómo aplicar el script SQL de usuarios sobre una base existente):
+Desde el repo del backend (orquesta frontend, BFF, microservicios, PostgreSQL y RabbitMQ):
 
 ```bash
 cd ../E1-Cloud-back
-docker compose down -v && docker compose up --build
+docker compose up --build
 # Frontend: http://localhost
 ```
 
-Solo el frontend en desarrollo: `npm install && npm start` (http://localhost:4200, requiere el BFF en `http://localhost:8080`).
-En producción nginx sirve la SPA y proxea `/api/` hacia el servicio `bff`.
+Para detener los servicios sin borrar los datos: `docker compose down` (no agregues `-v` si quieres conservar la base local).
+Solo el frontend en desarrollo: `npm install && npm start` (http://localhost:4200, requiere el BFF en `http://localhost:8080` y el servicio de chat en `http://localhost:8083`).
 
 ## Cómo reactivar MSAL
 
